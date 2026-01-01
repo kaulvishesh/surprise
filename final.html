@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Last Thing...</title>
+    <style>
+        /* KEEPING THE WATERCOLOR STYLE */
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%); /* Warmer Sunset Watercolor */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            max-width: 400px;
+            width: 85%;
+        }
+
+        h1 { color: #d63384; margin-bottom: 10px; font-size: 2rem; }
+        p { font-size: 1.2rem; color: #555; margin-bottom: 30px; line-height: 1.5; }
+
+        button {
+            background: linear-gradient(to right, #ff512f 0%, #dd2476 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(221, 36, 118, 0.4);
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>One Final Surprise</h1>
+        <p>I wrote this letter while listening to this song. I think you should listen to it while you read it.</p>
+        <p>Ready?</p>
+        
+        <button onclick="launchSurprise()">Open Everything</button>
+    </div>
+
+    <script>
+        function launchSurprise() {
+            // --- EDIT THESE TWO LINKS ---
+            
+            // 1. The YouTube Song (Opens in a NEW tab)
+            const songLink = "https://www.youtube.com/watch?v=LpwAenS7qzY&list=RDLpwAenS7qzY&start_radio=1"; 
+            
+            // 2. The Actual Unprotected File / Google Drive Link (Opens in THIS tab)
+            const fileLink = "https://drive.google.com/file/d/1fNzMlFXO4m1yqEDpvjvKjKrR86ns7U08/view";
+
+            // The Magic Logic
+            window.open(songLink, '_blank'); // Opens song in new tab
+            window.location.href = fileLink; // Redirects this page to the file
+        }
+    </script>
+</body>
+</html>

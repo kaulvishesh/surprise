@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locked File</title>
+    <style>
+        /* --- WATERCOLOR STYLING --- */
+        body {
+            font-family: 'Georgia', serif; /* Classic, heartfelt font */
+            background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%); /* Watercolor vibe */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            transition: transform 0.3s ease;
+        }
+
+        h1 { color: #555; margin-bottom: 20px; }
+        p { font-size: 1.1rem; color: #666; margin-bottom: 30px; }
+        
+        input {
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 80%;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #8ec5fc; }
+
+        button {
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        .hidden { display: none; }
+        
+        /* Animation for wrong answer */
+        .shake { animation: shake 0.5s; border-color: red; }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        .error-msg {
+            color: #ff4b4b;
+            font-size: 0.9rem;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .image-container img {
+            max-width: 200px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* The Final Reward Link */
+        .download-btn {
+            background: #28a745; 
+            text-decoration: none; 
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="stage1">
+        <h1>Restricted Access</h1>
+        <p>Only Bhondu alloo can access this.</p>
+        <button onclick="nextStage(2)">Start Verification</button>
+    </div>
+
+    <div class="card hidden" id="stage2">
+        <h1>Security Check: Level 1</h1>
+        <p>When is our anniversary?</p> 
+        <input type="text" id="ans1" placeholder="Type answer here...">
+        <div class="error-msg" id="err1">Wrong. Imposter detected. Try again.</div>
+        <button onclick="checkAnswer(1)">Submit</button>
+    </div>
+
+    <div class="card hidden" id="stage3">
+        <h1>Security Check: Level 2</h1>
+        
+        <p>I am thinking of a number between 1 and 100. (Just kidding.)</p>
+        <p><strong>Actual Question:</strong> What is my favorite color?</p>
+        
+        <input type="text" id="ans2" placeholder="Be careful...">
+        <div class="error-msg" id="err2">Wow. You really don't know me?</div>
+        <button onclick="checkAnswer(2)">Submit</button>
+    </div>
+
+    <div class="card hidden" id="stage4">
+        <h1>Access Granted!</h1>
+        <p>Okay, you passed. I guess it's really you.</p>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        <p><strong>The Password:</strong> <span style="font-family: monospace; font-size: 1.2em; color: #333; background: #eee; padding: 5px;">Aloo bhondu, it wont be that easy hahaha</span></p>
+        
+        <a href="https://docs.google.com/document/d/1tp2Y9XKkyP4Q4s_BtV2PjzBzi28z0Lm39WF5oA7NWTE/edit?tab=t.0e" target="_blank" class="button download-btn" style="color: white; padding: 12px 30px; border-radius: 50px; text-decoration: none;">Download Document</a>
+    </div>
+
+    <script>
+        // --- CONFIGURATION: EDIT ANSWERS HERE ---
+        // Make sure to write answers in LOWERCASE here, the code handles the rest.
+        const answer1 = "22";  // Answer to Question 1
+        const answer2 = "green";   // Answer to Question 2
+
+        function nextStage(num) {
+            // Hides all stages
+            document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+            // Shows the requested stage
+            document.getElementById('stage' + num).classList.remove('hidden');
+        }
+
+        function checkAnswer(level) {
+            let input, correct, errorID;
+
+            if (level === 1) {
+                input = document.getElementById('ans1').value.toLowerCase().trim();
+                correct = answer1;
+                errorID = 'err1';
+            } else if (level === 2) {
+                input = document.getElementById('ans2').value.toLowerCase().trim();
+                correct = answer2;
+                errorID = 'err2';
+            }
+
+            if (input.includes(correct)) {
+                // Correct! Move to next stage
+                if (level === 1) nextStage(3);
+                if (level === 2) nextStage(4);
+            } else {
+                // Wrong! Shake animation
+                let card = document.querySelector('.card:not(.hidden)');
+                let errorMsg = document.getElementById(errorID);
+                
+                card.classList.add('shake');
+                errorMsg.style.display = 'block';
+                
+                setTimeout(() => {
+                    card.classList.remove('shake');
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
